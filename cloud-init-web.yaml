@@ -27,3 +27,7 @@ runcmd:
   - rm -rf /var/www/html/*
   # direkt ins Webroot entpacken, ohne den Ordner nextcloud/
   - tar -xjf /tmp/nextcloud.tar.bz2 -C /var/www/html --strip-components=1
+  # Apache laeuft als www-data und muss in den Ordner schreiben koennen
+  - chown -R www-data:www-data /var/www/html
+  # Apache neu starten, damit PHP sicher geladen ist
+  - systemctl restart apache2

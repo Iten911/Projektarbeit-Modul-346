@@ -1,0 +1,20 @@
+#cloud-config
+# Webserver fuer Nextcloud (Gian)
+
+# Paketliste aktualisieren
+package_update: true
+
+packages:
+  # Webserver und PHP-Anbindung
+  - apache2
+  - libapache2-mod-php
+  # PHP-Module, die Nextcloud braucht (php-mysql fuer die Datenbank)
+  - php-mysql
+  - php-gd
+  - php-curl
+  - php-mbstring
+  - php-xml
+  - php-zip
+  - php-intl
+  # zum Entpacken von dem Nextcloud Archiv (.tar.bz2)
+  - bzip2

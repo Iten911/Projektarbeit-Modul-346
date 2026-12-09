@@ -18,3 +18,12 @@ packages:
   - php-intl
   # zum Entpacken von dem Nextcloud Archiv (.tar.bz2)
   - bzip2
+
+# Befehle, die beim ersten Start einmal ausgefuehrt werden
+runcmd:
+  # aktuelle Nextcloud-Version herunterladen
+  - wget -q https://download.nextcloud.com/server/releases/latest.tar.bz2 -O /tmp/nextcloud.tar.bz2
+  # Apache-Standardseite entfernen
+  - rm -rf /var/www/html/*
+  # direkt ins Webroot entpacken, ohne den Ordner nextcloud/
+  - tar -xjf /tmp/nextcloud.tar.bz2 -C /var/www/html --strip-components=1

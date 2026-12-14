@@ -46,3 +46,15 @@ DB_PRIVATE_IP=$(aws ec2 describe-instances --instance-ids "$DB_ID" \
   --query 'Reservations[0].Instances[0].PrivateIpAddress' --output text)
 
 # = Gian
+
+# Webserver starten mit Cloud-Init
+WEB_ID=$(aws ec2 run-instances --image-id "$AMI_ID" --instance-type "$INSTANCE_TYPE" \
+  --key-name "$KEY_NAME" --security-group-ids "$WEB_SG_ID" \
+  --user-data file://cloud-init-web.yaml \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=nextcloud-web}]' \
+  --query 'Instances[0].InstanceId' --output text)
+
+# warten bis Webserver läuft und öffentliche IP holen
+aws ec2 wait instance-running --instance-ids "$WEB_ID"
+WEB_PUBLIC_IP=$(aws ec2 describe-instances --instance-ids "$WEB_ID" \
+  --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)

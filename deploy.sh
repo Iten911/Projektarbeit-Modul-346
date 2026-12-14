@@ -58,3 +58,11 @@ WEB_ID=$(aws ec2 run-instances --image-id "$AMI_ID" --instance-type "$INSTANCE_T
 aws ec2 wait instance-running --instance-ids "$WEB_ID"
 WEB_PUBLIC_IP=$(aws ec2 describe-instances --instance-ids "$WEB_ID" \
   --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
+
+# Zugangsdaten für Nextcloud-Assistent ausgeben
+echo "Nextcloud:     http://$WEB_PUBLIC_IP/  (Installation dauert ca. 5 Minuten)"
+echo "DB-Host:       $DB_PRIVATE_IP"
+echo "DB-Name:       nextcloud"
+echo "DB-Benutzer:   nextcloud"
+echo "DB-Passwort:   $DB_USER_PW"
+echo "DB-Root-PW:    $DB_ROOT_PW"

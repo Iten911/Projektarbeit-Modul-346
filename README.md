@@ -1,6 +1,13 @@
 # Projektarbeit-Modul-346 - Nextcloud auf AWS: Gruppe 4
 
 ## 1. Einleitung
+
+Im Modul 346 an der GBS St.Gallen richtet unsere Gruppe, die aus Gian Moser, Emanuel Iten und Thijmen Rohrbach besteht, einen Dienst in der Cloud ein. Wir installieren [Nextcloud](http://nextcloud.com/de/) in der Community-Edition aus dem Archiv, ohne Docker und ohne Web Installer. Die Datenbank läuft auf einem eigenen Server und ist nur über die interne IP-Adresse erreichbar.
+
+Das Skript `deploy.sh` erstellt beide Server im AWS Lab mit der AWS CLI und richtet sie per Cloud-Init ein. Am Ende gibt es die IP Adresse von Nextcloud und die Angaben zur Datenbankverbindung aus. Unter `https://<IP>/` erscheint danach der Installationsassistent.
+
+Die Konfigurationsdateien und diese Dokumentation liegen im selben Git Repository. Kapitel 2 zeigt den Aufbau unserer Umgebung, und Kapitel 4 erklärt die Inbetriebnahme.
+
 ## 2. Architektur
 
 Unsere Umgebung besteht aus 2 Server in der AWS Cloud. Auf dem Webserver laufen Apache, PHP und Nextcloud. Auf dem Datenbankserver läuft MariaDB. Der Browser erreicht unseren Webserver direkt über die öffentliche IP auf Port 80 (http). Der Webserver spricht über die interne IP mit der Datenbank über Port 3306. Somit ist die Datenbank von aussen nicht erreichbar und geschützt.
@@ -15,6 +22,27 @@ Jeder Server hat eine eigene Security Group. Das ist die Firewall von AWS, so ka
 ## 5. Konfiguration
 ### 5.1 deploy.sh
 ### 5.2 Datenbank
+
+Der Datenbankserver richtet sich beim ersten Start selbst ein, dies macht er über die Datei `cloud-init-db.yaml`:
+| Schritt |Was passiert | Wozu |
+|---------|-------------|------|
+| 1       | Paket `mariadb-server` wird installiert | Datenbank bereitstellen |
+| 2       | `bind-address = 0.0.0.0` wird gesetzt | MariaDB nimmt Verbindungen von anderen Servern an |
+| 3       | Datenbank `nextcloud` wird angelegt | Ablage für die Nextcloud Daten |
+| 4       | Benutzer `nextcloud` mit Rechten auf diese Datenbank | zugang für den Webserver |
+| 5       | Root Passwort wird gesetzt | Schutz des Administartorzugang |
+
+Die Passwörter werden aber nicht im Repository gespeichert. In der Datei stehen nur die Platzhalter `__DB_ROOT_PW__` und `__DB_USER_PW__`. `deploy.sh` erzeugt bei jedem Lauf neue Zufallspasswörter mit 32 Zeichen und setzt sie in eine Kopie unter `/tmp`.
+
+MariaDB hört wegen `bind-adress = 0.0.0.0` auf allen Netzwerkschnittstellen. Den Schutz übernimmt die Security Group. Wir haben diese Lösung gewählt, weil man dafür weniger Code braucht.
+
+| Security Group | Port | Quelle | Zweck |
+|---|---|---|---|
+| `nextcloud-web` | 80 | alle (`0.0.0.0/0`) | Nextcloud im Browser |
+| `nextcloud-web` | 22 | alle (`0.0.0.0/0`) | SSH zur Fehlersuche |
+| `nextcloud-db` | 3306 | nur `nextcloud-web` | MariaDB für Nextcloud |
+
+Als Quelle der Regel für Port 3306 steht die Web Gruppe. Denn beim Erstellen der Regel läuft der Webserver noch nicht, und hat somit auch keine IP Adresse.
 ### 5.3 Webserver
 ## 6. Tests
 ## 7. Fazit

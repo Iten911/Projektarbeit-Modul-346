@@ -10,7 +10,7 @@ Die Konfigurationsdateien und diese Dokumentation liegen im selben Git Repositor
 
 ## 2. Architektur
 
-Unsere Umgebung besteht aus 2 Server in der AWS Cloud. Auf dem Webserver laufen Apache, PHP und Nextcloud. Auf dem Datenbankserver läuft MariaDB. Der Browser erreicht unseren Webserver direkt über die öffentliche IP auf Port 80 (http). Der Webserver spricht über die interne IP mit der Datenbank über Port 3306. Somit ist die Datenbank von aussen nicht erreichbar und geschützt.
+Unsere Umgebung besteht aus zwei Servern in der AWS Cloud. Auf dem Webserver laufen Apache, PHP und Nextcloud. Auf dem Datenbankserver läuft MariaDB. Der Browser erreicht unseren Webserver direkt über die öffentliche IP auf Port 80 (http). Der Webserver spricht über die interne IP mit der Datenbank über Port 3306. Somit ist die Datenbank von aussen nicht erreichbar und geschützt.
 
 Jeder Server hat eine eigene Security Group. Das ist die Firewall von AWS, so kann man festlegen welcher Verkehr durchkommt.
 
@@ -28,13 +28,13 @@ Der Datenbankserver richtet sich beim ersten Start selbst ein, dies macht er üb
 |---------|-------------|------|
 | 1       | Paket `mariadb-server` wird installiert | Datenbank bereitstellen |
 | 2       | `bind-address = 0.0.0.0` wird gesetzt | MariaDB nimmt Verbindungen von anderen Servern an |
-| 3       | Datenbank `nextcloud` wird angelegt | Ablage für die Nextcloud Daten |
-| 4       | Benutzer `nextcloud` mit Rechten auf diese Datenbank | zugang für den Webserver |
+| 3       | Datenbank `nextcloud` wird angelegt | Ablage für Benutzer, Freigaben und Metadaten |
+| 4       | Benutzer `nextcloud` mit Rechten auf diese Datenbank | Zugang für den Webserver |
 | 5       | Root Passwort wird gesetzt | Schutz des Administartorzugang |
 
 Die Passwörter werden aber nicht im Repository gespeichert. In der Datei stehen nur die Platzhalter `__DB_ROOT_PW__` und `__DB_USER_PW__`. `deploy.sh` erzeugt bei jedem Lauf neue Zufallspasswörter mit 32 Zeichen und setzt sie in eine Kopie unter `/tmp`.
 
-MariaDB hört wegen `bind-adress = 0.0.0.0` auf allen Netzwerkschnittstellen. Den Schutz übernimmt die Security Group. Wir haben diese Lösung gewählt, weil man dafür weniger Code braucht.
+MariaDB hört wegen `bind-address = 0.0.0.0` auf allen Netzwerkschnittstellen. Den Schutz übernimmt die Security Group. Wir haben diese Lösung gewählt, weil man dafür weniger Code braucht.
 
 | Security Group | Port | Quelle | Zweck |
 |---|---|---|---|

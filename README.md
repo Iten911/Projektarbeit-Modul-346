@@ -7,7 +7,7 @@ Unsere Umgebung besteht aus 2 Server in der AWS Cloud. Auf dem Webserver laufen 
 
 Jeder Server hat eine eigene Security Group. Das ist die Firewall von AWS, so kann man festlegen welcher Verkehr durchkommt.
 
-![Architektur](docs/images/architektur.png)
+![Architektur](docs/images/architektur.jpeg)
 ## 3. Aufgabenverteilung
 ## 4. Inbetriebnahme
 ### 4.1 Voraussetzungen

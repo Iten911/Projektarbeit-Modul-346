@@ -4,7 +4,7 @@
 
 Im Modul 346 an der GBS St.Gallen richtet unsere Gruppe, die aus Gian Moser, Emanuel Iten und Thijmen Rohrbach besteht, einen Dienst in der Cloud ein. Wir installieren [Nextcloud](http://nextcloud.com/de/) in der Community-Edition aus dem Archiv, ohne Docker und ohne Web Installer. Die Datenbank läuft auf einem eigenen Server und ist nur über die interne IP-Adresse erreichbar.
 
-Das Skript `deploy.sh` erstellt beide Server im AWS Lab mit der AWS CLI und richtet sie per Cloud-Init ein. Am Ende gibt es die IP Adresse von Nextcloud und die Angaben zur Datenbankverbindung aus. Unter `https://<IP>/` erscheint danach der Installationsassistent.
+Das Skript `deploy.sh` erstellt beide Server im AWS Lab mit der AWS CLI und richtet sie per Cloud-Init ein. Am Ende gibt es die IP Adresse von Nextcloud und die Angaben zur Datenbankverbindung aus. Unter `http://<IP>/` erscheint danach der Installationsassistent.
 
 Die Konfigurationsdateien und diese Dokumentation liegen im selben Git Repository. Kapitel 2 zeigt den Aufbau unserer Umgebung, und Kapitel 4 erklärt die Inbetriebnahme.
 

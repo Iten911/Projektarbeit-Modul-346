@@ -140,15 +140,70 @@ Jeder Testfall wird mit Zeitpunkt, Testperson, Ergebnis, Screenshot und Fazit pr
 
 | ID | Testfall und erwartetes Ergebnis | Zeitpunkt | Testperson | Ergebnis | Screenshot | Fazit / Massnahme |
 |---|---|---|---|---|---|---|
-| T1 | Assistent erreichbar: erscheint unter `http://54.242.12.119/` | 16.12.2026 19:30 | Gian | Bestanden | ![T1](docs/images/T3-instanzen.png) | Der Installationsassistent erscheint direkt unter der öffentlichen IP. Die Adresszeile zeigt «Nicht sicher», weil nur HTTP genutzt wird. Für den Betrieb wäre HTTPS nötig. |
-| T2 | DB Verbindung: Installation im Assistenten läuft ohne Fehler durch | 16.12.2026 19:40 | Thijmen | Bestanden | ![T2](docs/images/T2-assistent.png) ![T2](docs/images/T2-db-verbindung.png) ![T2](docs/images/T2-ergebnis.png) | Der Assistent bietet als Datenbank-Host `localhost` an. Eingetragen wurde die interne DB-IP, danach lief die Installation durch. Die Massnahme steht in der Inbetriebnahme Kapitel 4.2. |
-| T3 | DB von aussen gesperrt: Verbindung auf Port 3306 läuft in ein Timeout | 16.12.2026 19:50 | Thijmen | Bestanden | ![T3](docs/images/T3-db-gesperrt.png) ![T3](docs/images/T3-sg-regeln.png) | `nc` auf die öffentliche IP der DB, Port 3306, lief in ein Timeout. Die Security Group `nextcloud-db` erlaubt Port 3306 nur aus der Web-Gruppe. Kontrolle: Port 80 des Webservers war erreichbar. |
-| T4 | Anmeldung mit dem Admin Konto funktioniert | 16.12.2026, 21:20 | Gian | Bestanden | ![T4 Anmeldeseite](docs/images/T4-login.png) ![T4 angemeldet](docs/images/T4-ergebnis.png) | Die Anmeldung mit `admin` funktioniert, danach erscheint das Dashboard. Sie läuft über HTTP, das Passwort geht also unverschlüsselt über das Netz. Für den echten Betrieb braucht es HTTPS mit Zertifikat. |
-| T5 | Datei-Upload: Datei erscheint in Nextcloud | 16.12.2026, 21:50 | Emanuel Iten | Bestanden | ![T5 Upload](docs/images/T5-upload.png) ![T5 Inhalt](docs/images/T5-ergebnis.png) | Die Textdatei wurde ohne Fehler hochgeladen. Die Seite wurde einmal neugeladen und die Datei war noch mit richtigem  Inhalt da. Webserver und Datenbank arbeiten also zusammen. Es war mit wenig Text  eine sehr kleine Datei. Empfehlung: Vor dem Betrieb auch grössere Dateien hochladen und prüfen. |
-| T6 | Gesamttest: alles läuft in einem frischen Lab mit Schritten von README.md | 16.12.2026, 22:40–22:59 | Emanuel | Bestanden | ![T6 Deploy](docs/images/T6-deploy.png) ![T6 Ergebnis](docs/images/T6-ergebnis.png) ![T6 Cleanup](docs/images/T6-cleanup.png) | In einem frischen Lab laufen `deploy.sh`, der Assistent mit der internen DB-IP, der Login, ein Datei-Upload und `cleanup.sh` nur mit dem README und ohne Abweichung sauber durch. Nach dem Cleanup waren beide Server beendet und beide Security Groups gelöscht. Empfehlung: Die AMI-ID kurz vor der Abgabe nochmals prüfen, weil eine feste ID ungültig werden kann. |
+| T1 | Assistent erreichbar: erscheint unter `http://54.242.12.119/` | 16.12.2026, 19:30 | Gian | Bestanden | [Bilder](#screenshots-t1) | Der Installationsassistent erscheint direkt unter der öffentlichen IP. Die Adresszeile zeigt «Nicht sicher», weil nur HTTP genutzt wird. Für den Betrieb wäre HTTPS nötig. |
+| T2 | DB-Verbindung: Installation im Assistenten läuft ohne Fehler durch | 16.12.2026, 19:40 | Thijmen | Bestanden | [Bilder](#screenshots-t2) | Der Assistent bietet als Datenbank-Host `localhost` an. Eingetragen wurde die interne DB-IP, danach lief die Installation durch. Die Massnahme steht in der Inbetriebnahme, Kapitel 4.2. |
+| T3 | DB von aussen gesperrt: Verbindung auf Port 3306 läuft in ein Timeout | 16.12.2026, 19:50 | Thijmen | Bestanden | [Bilder](#screenshots-t3) | `nc` auf die öffentliche IP der DB, Port 3306, lief in ein Timeout. Die Security Group `nextcloud-db` erlaubt Port 3306 nur aus der Web-Gruppe. Kontrolle: Port 80 des Webservers war erreichbar. |
+| T4 | Login: Anmeldung mit dem Admin-Konto funktioniert | 16.12.2026, 21:20 | Gian | Bestanden | [Bilder](#screenshots-t4) | Die Anmeldung mit `admin` funktioniert, danach erscheint das Dashboard. Sie läuft über HTTP, das Passwort geht also unverschlüsselt über das Netz. Für den echten Betrieb braucht es HTTPS mit Zertifikat. |
+| T5 | Datei-Upload: Datei erscheint in Nextcloud | 16.12.2026, 21:50 | Emanuel | Bestanden | [Bilder](#screenshots-t5) | Die Textdatei wurde ohne Fehler hochgeladen. Nach dem Neuladen der Seite war sie noch da, mit dem richtigen Inhalt. Webserver und Datenbank arbeiten also zusammen. Die Datei war sehr klein. Empfehlung: Vor dem Betrieb auch grössere Dateien hochladen und prüfen. |
+| T6 | Gesamttest: Alles läuft in einem frischen Lab nur mit den Schritten aus der README.md | 16.12.2026, 22:40 bis 22:59 | Emanuel | Bestanden | [Bilder](#screenshots-t6) | In einem frischen Lab laufen `deploy.sh`, der Assistent mit der internen DB-IP, der Login, ein Datei-Upload und `cleanup.sh` nur mit dem README und ohne Abweichung sauber durch. Nach dem Cleanup waren beide Server beendet und beide Security Groups gelöscht. Empfehlung: Die AMI-ID kurz vor der Abgabe nochmals prüfen, weil eine feste ID ungültig werden kann. |
+
+### Screenshots
+
+#### Screenshots T1
+
+<img src="docs/images/T1-assistent.png" width="600" alt="T1 Assistent unter der öffentlichen IP">
+
+#### Screenshots T2
+
+<img src="docs/images/T2-assistent.png" width="450" alt="T2 Assistent">
+<img src="docs/images/T2-db-verbindung.png" width="450" alt="T2 Eingaben der Datenbank">
+<img src="docs/images/T2-ergebnis.png" width="450" alt="T2 Ergebnis">
+
+#### Screenshots T3
+
+<img src="docs/images/T3-db-gesperrt.png" width="600" alt="T3 Timeout auf Port 3306">
+<img src="docs/images/T3-sg-regeln.png" width="600" alt="T3 Regeln der Security Group nextcloud-db">
+
+#### Screenshots T4
+
+<img src="docs/images/T4-login.png" width="450" alt="T4 Anmeldeseite">
+<img src="docs/images/T4-ergebnis.png" width="450" alt="T4 angemeldet">
+
+#### Screenshots T5
+
+<img src="docs/images/T5-upload.png" width="450" alt="T5 Upload">
+<img src="docs/images/T5-ergebnis.png" width="450" alt="T5 Inhalt der Datei">
+
+#### Screenshots T6
+
+<img src="docs/images/T6-deploy.png" width="450" alt="T6 Ausgabe von deploy.sh">
+<img src="docs/images/T6-ergebnis.png" width="450" alt="T6 Ergebnis">
+<img src="docs/images/T6-cleanup.png" width="450" alt="T6 Ausgabe von cleanup.sh">
 
 ## 7. Fazit
-## 8. Quellen
+
+### Was gut lief
+
+`deploy.sh` startet beide Server mit einem Aufruf und gibt am Ende die Nextcloud Adresse und die Zugangsdaten aus. Im AWS Lab lief die Installation damit durch. Die Tests T1 bis T6 sind bestanden. Die Datenbank ist von aussen nicht erreichbar.
+Die Reviews haben echte Fehler gefunden. In `cloud-init-db.yaml` fehlte ein Leerzeichen, und der Filter in `cleanup.sh` hätte gestartete und gestoppte Server übersehen.
+
+### Was schwierig war
+
+Mit dem Code haben wir erst am 9. Dezember begonnen, das war zu spät. Am Ende ist trotzdem alles fertig geworden. GitHub war für uns eine Herausforderung, da wir alle noch nicht viel mit GitHub gearbeitet haben. Bei Branches, Pull Requests und Reviews sind wir mit der Zeit sicherer geworden.
+
+### Probleme und Lösungen
+
+| Problem | Lösung |
+|---|---|
+| PR #2 wurde ohne Review gemergt, weil die Branch Protection fehlte | Branch Protection eingerichtet, seitdem ist ein Review Pflicht |
+| Nach einem Merge fehlte eine Datei lokal | `git checkout main && git pull`, neue Branches immer von aktuellem `main` |
+| `cleanup.sh` fand nur laufende Server, startende und gestoppte blieben stehen | Filter auf `pending,running,stopped` erweitert|
+| Die AWS-Zugangsdaten im Lab-Terminal wurden ungültig (`InvalidClientTokenId`, `AuthFailure`) | frische Daten unter «AWS Details» geholt und in eine temporäre Datei geschrieben, nie ins Repo |
+| Merge-Konflikt in der Testtabelle Kapitel 6, weil mehrere PRs dieselbe Tabelle änderten | im Editor von GitHub beide Versionen behalten und die Markierungen gelöscht |
+
+### Empfehlungen
+
+Für einen echten Betrieb braucht es HTTPS mit Zertifikat. Bei T1 und T4 meldet die Adresszeile «Nicht sicher», und das Passwort geht unverschlüsselt über das Netz. Die feste AMI-ID kann mit der Zeit ungültig werden und muss vor dem Einsatz geprüft werden. Das Learner Lab erlaubt nur `us-east-1` und `us-west-2`. Für Daten in der Schweiz wäre `eu-central-2` sinnvoll.
 
 ## 8. Quellen
 

@@ -129,7 +129,7 @@ Jeder Testfall wird mit Zeitpunkt, Testperson, Ergebnis, Screenshot und Fazit pr
 | T1 | Assistent erreichbar: erscheint unter `http://54.242.12.119/` | 16.12.2026 19:30 | Gian | Bestanden | ![T1](docs/images/T3-instanzen.png) | Der Installationsassistent erscheint direkt unter der öffentlichen IP. Die Adresszeile zeigt «Nicht sicher», weil nur HTTP genutzt wird. Für den Betrieb wäre HTTPS nötig. |
 | T2 | DB Verbindung: Installation im Assistenten läuft ohne Fehler durch | offen | Thijmen | offen | folgt | |
 | T3 | DB von aussen gesperrt: Verbindung auf Port 3306 läuft in ein Timeout | offen | Thijmen | offen | folgt | |
-| T4 | Login: Anmeldung mit dem Admin Konto funktioniert | offen | Gian | offen | folgt | |
+| T4 | Anmeldung mit dem Admin Konto funktioniert | 16.12.2026, 21:20 | Gian | Bestanden | ![T4 Anmeldeseite](docs/images/T4-login.png) ![T4 angemeldet](docs/images/T4-ergebnis.png) | Die Anmeldung mit `admin` funktioniert, danach erscheint das Dashboard. Sie läuft über HTTP, das Passwort geht also unverschlüsselt über das Netz. Für den echten Betrieb braucht es HTTPS mit Zertifikat. |
 | T5 | Datei Upload: Datei erscheint in Nextcloud | offen | Emanuel | offen | folgt | |
 | T6 | Gesamttest: alles läuft in einem frischen Lab nur mit der README | offen | Emanuel | offen | folgt | |
 

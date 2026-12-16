@@ -5,7 +5,7 @@
 
 # IDs von den 2 Server auslesen
 IDS=$(aws ec2 describe-instances \
-  --filters "Name=tag:Name,Values=nextcloud-web,nextcloud-db" "Name=instance-state-name,Values=running" \
+  --filters "Name=tag:Name,Values=nextcloud-web,nextcloud-db" "Name=instance-state-name,Values=pending,running,stopped" \
   --query 'Reservations[].Instances[].InstanceId' --output text)
 
 # Server löschen und warten bis sie weg sind

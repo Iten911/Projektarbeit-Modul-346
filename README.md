@@ -15,15 +15,62 @@ Unsere Umgebung besteht aus zwei Servern in der AWS Cloud. Auf dem Webserver lau
 Jeder Server hat eine eigene Security Group. Das ist die Firewall von AWS, so kann man festlegen welcher Verkehr durchkommt.
 
 ![Architektur](docs/images/architektur.jpeg)
+
 ## 3. Aufgabenverteilung
+
+Jede Person hat eine eigene Konfigurationsdatei, einen eigenen Abschnitt in deploy.sh, zwei Kapitel in der Dokumentation und zwei Testfälle. Ausserdem prüft jede Person die Pull Requests einer anderen.
+
+| | Thijmen | Gian | Emanuel |
+|---|---|---|---|
+| Schwerpunkt | Datenbank | Webserver | Automatisierung |
+| Datei | cloud-init-db.yaml | cloud-init-web.yaml | Repo-Gerüst, cleanup.sh |
+| Abschnitt in deploy.sh | Security Groups, DB-Server | Webserver, Ausgabe | Variablen, Passwörter |
+| Dokumentation | Kap. 1, 2, 5.2 | Kap. 5.3, 7 | Kap. 3, 4, 5.1 |
+| Tests | T2, T3 | T1, T4 | T5, T6 |
+| Prüft PRs von | Emanuel | Thijmen | Gian |
+
+
+Die Pull Requests haben wir wie in der Tabelle geprüft. Eine Ausnahme war PR #2: Gian hat ihn selbst gemergt, bevor Emanuel ihn geprüft hatte, weil die Branch Protection noch fehlte. Am 9. Dezember haben wir angefangen. Bis zum 12. Dezember entstanden die beiden Cloud-Init-Dateien. Am 13. Dezember folgte das Gerüst mit deploy.sh und der README-Struktur, am 14. und 15. Dezember kamen die Abschnitte für Datenbank und Webserver dazu. Danach haben wir die Dokumentation geschrieben und die Tests durchgeführt. Wer was gemacht hat, zeigt die Commit-History.
+
 ## 4. Inbetriebnahme
 ### 4.1 Voraussetzungen
+
+| Was | Wozu | Hinweis |
+|---|---|---|
+| Bash | deploy.sh ist ein Bash-Skript | macOS und Linux: vorhanden. Windows: Git Bash oder WSL |
+| AWS CLI v2 | erstellt die Server | Prüfen mit aws --version |
+| openssl | erzeugt die Passwörter | auf macOS, Linux und in Git Bash vorhanden |
+| git | Repository klonen | |
+| AWS Learner Lab | Cloud Umgebung | Das Lab muss gestartet sein |
+
 ### 4.2 Schritt für Schritt
+
+1. Learner Lab starten. Unter «AWS Details» die CLI-Zugangsdaten anzeigen und in ~/.aws/credentials einfügen.
+2. In ~/.aws/config die Region us-east-1 eintragen.
+3. Repository klonen und in den Ordner wechseln. deploy.sh sucht die cloud-init-Dateien relativ zum aktuellen Ordner und muss deshalb im Repository-Ordner starten.
+
+   ```bash
+   git clone https://github.com/Iten911/Projektarbeit-Modul-346.git
+   cd Projektarbeit-Modul-346
+   ```
+
+4. Skript starten:
+
+   ```bash
+   chmod +x deploy.sh cleanup.sh
+   ./deploy.sh
+   ```
+
+5. Etwa 5 Minuten warten. Das Skript gibt die URL von Nextcloud und die Datenbankangaben aus. Die URL `http://<IP>/` im Browser öffnen.
+6. Im Installationsassistenten ein Admin-Konto anlegen, als Datenbank «MySQL/MariaDB» wählen und die ausgegebenen Angaben eintragen. Als Host gilt die interne IP-Adresse des Datenbankservers.
+7. Zum Aufräumen ./cleanup.sh starten.
+
 ## 5. Konfiguration
 ### 5.1 deploy.sh
 ### 5.2 Datenbank
 
 Der Datenbankserver richtet sich beim ersten Start selbst ein, dies macht er über die Datei `cloud-init-db.yaml`:
+
 | Schritt |Was passiert | Wozu |
 |---------|-------------|------|
 | 1       | Paket `mariadb-server` wird installiert | Datenbank bereitstellen |

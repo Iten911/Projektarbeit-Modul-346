@@ -127,8 +127,8 @@ Jeder Testfall wird mit Zeitpunkt, Testperson, Ergebnis, Screenshot und Fazit pr
 | ID | Testfall und erwartetes Ergebnis | Zeitpunkt | Testperson | Ergebnis | Screenshot | Fazit / Massnahme |
 |---|---|---|---|---|---|---|
 | T1 | Assistent erreichbar: erscheint unter `http://<IP>/` | offen | Gian | offen | folgt | |
-| T2 | DB Verbindung: Installation im Assistenten läuft ohne Fehler durch | offen | Thijmen | offen | folgt | |
-| T3 | DB von aussen gesperrt: Verbindung auf Port 3306 läuft in ein Timeout | offen | Thijmen | offen | folgt | |
+| T2 | DB Verbindung: Installation im Assistenten läuft ohne Fehler durch | 16.12.2026 19:40 | Thijmen | Bestanden | ![T2](docs/images/T2-assistent.png) ![T2](docs/images/T2-db-verbindung.png) ![T2](docs/images/T2-ergebnis.png) | Der Assistent bietet als Datenbank-Host `localhost` an. Eingetragen wurde die interne DB-IP, danach lief die Installation durch. Die Massnahme steht in der Inbetriebnahme Kapitel 4.2. |
+| T3 | DB von aussen gesperrt: Verbindung auf Port 3306 läuft in ein Timeout | 16.12.2026 19:50 | Thijmen | Bestanden | ![T3](docs/images/T3-db-gesperrt.png) ![T3](docs/images/T3-sg-regeln.png) | `nc` auf die öffentliche IP der DB, Port 3306, lief in ein Timeout. Die Security Group `nextcloud-db` erlaubt Port 3306 nur aus der Web-Gruppe. Kontrolle: Port 80 des Webservers war erreichbar. |
 | T4 | Login: Anmeldung mit dem Admin Konto funktioniert | offen | Gian | offen | folgt | |
 | T5 | Datei Upload: Datei erscheint in Nextcloud | offen | Emanuel | offen | folgt | |
 | T6 | Gesamttest: alles läuft in einem frischen Lab nur mit der README | offen | Emanuel | offen | folgt | |

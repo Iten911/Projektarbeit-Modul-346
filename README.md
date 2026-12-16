@@ -126,7 +126,7 @@ Jeder Testfall wird mit Zeitpunkt, Testperson, Ergebnis, Screenshot und Fazit pr
 
 | ID | Testfall und erwartetes Ergebnis | Zeitpunkt | Testperson | Ergebnis | Screenshot | Fazit / Massnahme |
 |---|---|---|---|---|---|---|
-| T1 | Assistent erreichbar: erscheint unter `http://<IP>/` | offen | Gian | offen | folgt | |
+| T1 | Assistent erreichbar: erscheint unter `http://54.242.12.119/` | 16.12.2026 19:30 | Gian | Bestanden | ![T1](docs/images/T3-instanzen.png) | Der Installationsassistent erscheint direkt unter der öffentlichen IP. Die Adresszeile zeigt «Nicht sicher», weil nur HTTP genutzt wird. Für den Betrieb wäre HTTPS nötig. |
 | T2 | DB Verbindung: Installation im Assistenten läuft ohne Fehler durch | offen | Thijmen | offen | folgt | |
 | T3 | DB von aussen gesperrt: Verbindung auf Port 3306 läuft in ein Timeout | offen | Thijmen | offen | folgt | |
 | T4 | Login: Anmeldung mit dem Admin Konto funktioniert | offen | Gian | offen | folgt | |

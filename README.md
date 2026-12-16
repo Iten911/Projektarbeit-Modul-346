@@ -149,3 +149,25 @@ Jeder Testfall wird mit Zeitpunkt, Testperson, Ergebnis, Screenshot und Fazit pr
 
 ## 7. Fazit
 ## 8. Quellen
+
+## 8. Quellen
+
+### 8.1 Quellen
+
+| Quelle | Verwendet für | Link |
+|---|---|---|
+| Nextcloud | Einleitung | [nextcloud.com](https://nextcloud.com/de/) |
+| Nextcloud Download | Nextcloud Archiv für den Webserver | [nextcloud.com/de/install](https://nextcloud.com/de/install/) |
+| Nextcloud Systemanforderungen | PHP-Version, PHP-Module und Apache | [docs.nextcloud.com](https://docs.nextcloud.com/server/stable/admin_manual/installation/system_requirements.html) |
+| AWS CLI EC2-Referenz | Befehle in `deploy.sh` und `cleanup.sh` | [docs.aws.amazon.com](https://docs.aws.amazon.com/cli/latest/reference/ec2/) |
+| Ubuntu-Images auf AWS finden | Auswahl der AMI-ID | [documentation.ubuntu.com](https://documentation.ubuntu.com/aws/aws-how-to/instances/find-ubuntu-images) |
+| Schulunterlagen IaC mit AWS CLI | Aufbau der Skripte, Vorbild für `deploy.sh` | [gbssg.gitlab.io](https://gbssg.gitlab.io/m346/iac-aws-cli/) |
+
+### 8.2 Hilfsmittel
+
+Wir haben bei Erklärungen, Textentwürfen und der Fehlersuche KI genutzt. Jedes Gruppenmitglied kann den Code seines Teils erklären.
+
+| Hilfsmittel | Link |
+|---|---|
+| Claude (Anthropic) | [claude.ai](https://claude.ai) |
+| Gemini (Google) | [gemini.google.com](https://gemini.google.com) |

@@ -121,5 +121,17 @@ Neben Apache installiert Cloud-Init diese Pakete:
 | `bzip2` | Nextcloud-Archiv (`.tar.bz2`) entpacken |
 
 ## 6. Tests
+
+Jeder Testfall wird mit Zeitpunkt, Testperson, Ergebnis, Screenshot und Fazit protokolliert. Die Tests laufen auf einer Umgebung, die `deploy.sh` frisch erstellt hat.
+
+| ID | Testfall und erwartetes Ergebnis | Zeitpunkt | Testperson | Ergebnis | Screenshot | Fazit / Massnahme |
+|---|---|---|---|---|---|---|
+| T1 | Assistent erreichbar: erscheint unter `http://<IP>/` | offen | Gian | offen | folgt | |
+| T2 | DB Verbindung: Installation im Assistenten läuft ohne Fehler durch | offen | Thijmen | offen | folgt | |
+| T3 | DB von aussen gesperrt: Verbindung auf Port 3306 läuft in ein Timeout | offen | Thijmen | offen | folgt | |
+| T4 | Login: Anmeldung mit dem Admin Konto funktioniert | offen | Gian | offen | folgt | |
+| T5 | Datei Upload: Datei erscheint in Nextcloud | offen | Emanuel | offen | folgt | |
+| T6 | Gesamttest: alles läuft in einem frischen Lab nur mit der README | offen | Emanuel | offen | folgt | |
+
 ## 7. Fazit
 ## 8. Quellen

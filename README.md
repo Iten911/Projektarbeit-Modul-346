@@ -15,6 +15,7 @@ Unsere Umgebung besteht aus zwei Servern in der AWS Cloud. Auf dem Webserver lau
 Jeder Server hat eine eigene Security Group. Das ist die Firewall von AWS, so kann man festlegen welcher Verkehr durchkommt.
 
 ![Architektur](docs/images/architektur.jpeg)
+Bild erstellt mit Gemini (Google) | [gemini.google.com](https://gemini.google.com)
 
 ## 3. Aufgabenverteilung
 
@@ -151,7 +152,7 @@ Jeder Testfall wird mit Zeitpunkt, Testperson, Ergebnis, Screenshot und Fazit pr
 
 #### Screenshots T1
 
-<img src="docs/images/T1-assistent.png" width="600" alt="T1 Assistent unter der öffentlichen IP">
+<img src="docs/images/T2-assistent.png" width="600" alt="T1 Assistent unter der öffentlichen IP">
 
 #### Screenshots T2
 

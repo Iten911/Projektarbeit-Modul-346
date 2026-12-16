@@ -67,6 +67,20 @@ Die Pull Requests haben wir wie in der Tabelle geprüft. Eine Ausnahme war PR #2
 
 ## 5. Konfiguration
 ### 5.1 deploy.sh
+
+Das Skript ⁠ deploy.sh ⁠ erstellt beide Server mit einem Aufruf. Bei einem Fehler bricht es ab (⁠ set -e ⁠), damit kein halbes System übrig bleibt.
+
+| Schritt | Was passiert | Wichtigster Befehl |
+|---|---|---|
+| 1. Variablen und Passwörter | Schlüsselpaar ⁠ vockey ⁠, Servergrösse ⁠ t2.micro ⁠ und die Ubuntu-24.04-AMI für us-east-1 werden gesetzt. Für den DB Root und den Benutzer ⁠ nextcloud ⁠ entsteht bei jedem Lauf ein neues Passwort mit 32 Zeichen. Es wird in eine Kopie der DB-Konfiguration (⁠ /tmp/db-init.yaml ⁠) eingesetzt, deshalb steht im Repo kein Passwort. | ⁠ openssl rand -hex 16 ⁠, ⁠ sed ⁠ |
+| 2. Security Groups | Die Gruppen ⁠ nextcloud-web ⁠ und ⁠ nextcloud-db ⁠ werden angelegt. | ⁠ create-security-group ⁠ |
+| 3. Regeln | Port 22 und 80 sind für alle offen. Port 3306 ist nur für die Web-Gruppe offen. | ⁠ authorize-security-group-ingress ⁠ |
+| 4. DB-Server | Die Instanz startet mit der DB-Konfiguration als Cloud-Init. Das Skript wartet auf den Status «running» und liest die interne IP aus. | ⁠ run-instances ⁠, ⁠ wait instance-running ⁠ |
+| 5. Webserver | Die Instanz startet mit ⁠ cloud-init-web.yaml ⁠. Das Skript wartet auf den Status «running» und liest die öffentliche IP aus. | ⁠ run-instances ⁠, ⁠ wait instance-running ⁠ |
+| 6. Ausgabe | Das Skript zeigt die Nextcloud-Adresse, den DB-Host, den DB-Namen, den Benutzer und beide Passwörter an. | ⁠ echo ⁠ |
+
+Das Skript wartet nur, bis die Server laufen. Cloud-Init arbeitet danach weiter, darum erscheint der Assistent erst nach etwa 5 Minuten. Der Webserver bekommt die DB-IP nicht automatisch. Man trägt sie im Assistenten von Hand ein, deshalb gibt das Skript sie aus. Gestartet wird ⁠ deploy.sh ⁠ im Repo-Ordner, weil ⁠ cloud-init-web.yaml ⁠ mit einem relativen Pfad geladen wird. Details zu den Security Groups stehen in 5.2, die Webserver-Konfiguration in 5.3.
+
 ### 5.2 Datenbank
 
 Der Datenbankserver richtet sich beim ersten Start selbst ein, dies macht er über die Datei `cloud-init-db.yaml`:

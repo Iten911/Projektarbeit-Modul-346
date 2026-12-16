@@ -44,6 +44,35 @@ MariaDB hört wegen `bind-address = 0.0.0.0` auf allen Netzwerkschnittstellen. D
 
 Als Quelle der Regel für Port 3306 steht die Web Gruppe. Denn beim Erstellen der Regel läuft der Webserver noch nicht, und hat somit auch keine IP Adresse.
 ### 5.3 Webserver
+Der Webserver richtet sich beim ersten Start mit der Datei `cloud-init-web.yaml` selbst ein:
+
+| Schritt | Was passiert | Wozu |
+|---------|-------------|------|
+| 1 | `apache2` und `libapache2-mod-php` werden installiert | Apache liefert die Seite aus und führt PHP aus |
+| 2 | PHP-Module werden installiert | Nextcloud braucht sie (siehe Tabelle unten) |
+| 3 | `latest.tar.bz2` wird von nextcloud.com heruntergeladen | aktuelle Nextcloud-Version |
+| 4 | Apache-Standardseite in `/var/www/html` wird gelöscht | Platz für Nextcloud |
+| 5 | Archiv wird mit `--strip-components=1` nach `/var/www/html` entpackt | Nextcloud liegt direkt im Webroot |
+| 6 | Besitzer von `/var/www/html` wird auf `www-data` gesetzt | Apache läuft als `www-data` und muss dort schreiben können |
+| 7 | Apache wird neu gestartet | PHP ist sicher geladen |
+
+Das Archiv enthält einen Ordner `nextcloud/`. Mit `--strip-components=1` fällt dieser Ordner beim Entpacken weg. Deshalb erscheint der Installationsassistent direkt unter `http://<IP>/` und nicht unter `http://<IP>/nextcloud`.
+
+Der Webserver legt nur die Dateien ab. Installiert wird Nextcloud danach im Assistenten im Browser. Dort trägt man die Datenbankangaben ein, die `deploy.sh` am Schluss ausgibt.
+
+Neben Apache installiert Cloud-Init diese Pakete:
+
+| Paket | Wozu |
+|---|---|
+| `php-mysql` | Verbindung zu MariaDB |
+| `php-gd` | Bilder und Vorschaubilder |
+| `php-curl` | Verbindungen zu anderen Servern (HTTP und HTTPS) |
+| `php-mbstring` | Umlaute und Sonderzeichen |
+| `php-xml` | XML-Daten lesen und schreiben |
+| `php-zip` | ZIP-Archive |
+| `php-intl` | Sprache, Datums- und Zahlenformate |
+| `bzip2` | Nextcloud-Archiv (`.tar.bz2`) entpacken |
+
 ## 6. Tests
 ## 7. Fazit
 ## 8. Quellen

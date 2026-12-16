@@ -48,16 +48,20 @@ Die Pull Requests haben wir wie in der Tabelle geprüft. Eine Ausnahme war PR #2
 1. Learner Lab starten. Unter «AWS Details» die CLI-Zugangsdaten anzeigen und in ~/.aws/credentials einfügen.
 2. In ~/.aws/config die Region us-east-1 eintragen.
 3. Repository klonen und in den Ordner wechseln. deploy.sh sucht die cloud-init-Dateien relativ zum aktuellen Ordner und muss deshalb im Repository-Ordner starten.
-   bash
+
+   ```bash
    git clone https://github.com/Iten911/Projektarbeit-Modul-346.git
    cd Projektarbeit-Modul-346
-   
+   ```
+
 4. Skript starten:
-   bash
+
+   ```bash
    chmod +x deploy.sh cleanup.sh
    ./deploy.sh
-   
-5. Etwa 5 Minuten warten. Das Skript gibt die URL von Nextcloud und die Datenbankangaben aus. Die URL http://<IP>/ im Browser öffnen.
+   ```
+
+5. Etwa 5 Minuten warten. Das Skript gibt die URL von Nextcloud und die Datenbankangaben aus. Die URL `http://<IP>/` im Browser öffnen.
 6. Im Installationsassistenten ein Admin-Konto anlegen, als Datenbank «MySQL/MariaDB» wählen und die ausgegebenen Angaben eintragen. Als Host gilt die interne IP-Adresse des Datenbankservers.
 7. Zum Aufräumen ./cleanup.sh starten.
 
@@ -66,6 +70,7 @@ Die Pull Requests haben wir wie in der Tabelle geprüft. Eine Ausnahme war PR #2
 ### 5.2 Datenbank
 
 Der Datenbankserver richtet sich beim ersten Start selbst ein, dies macht er über die Datei `cloud-init-db.yaml`:
+
 | Schritt |Was passiert | Wozu |
 |---------|-------------|------|
 | 1       | Paket `mariadb-server` wird installiert | Datenbank bereitstellen |
